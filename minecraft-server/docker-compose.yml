@@ -1,0 +1,14 @@
+services:
+  mc-server:
+    build: .
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"
+    volumes:
+    - ./data:/minecraft      # Welt-Daten persistieren
+
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+    
