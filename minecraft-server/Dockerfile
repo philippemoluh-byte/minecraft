@@ -1,21 +1,29 @@
 FROM eclipse-temurin:21-jre
 
-RUN mkdir -p /opt/minecraft
-RUN wget -O /opt/server.jar \
-    https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+# Build arguments passed by Docker Compose from .env.
+# URL of the Minecraft server JAR to download during image build.
+ARG MC_SERVER_JAVA_URL
+ARG MC_CONTAINER_PORT=25565
 
-RUN mkdir -p /minecraft
+# Default working directory for build and runtime commands.
+WORKDIR /minecraft
 
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+# Copy startup script and mark it executable at copy time.
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
-RUN useradd -m minecraft \
+# In one layer: validate URL, normalize script line endings, download server jar,
+# create a non-root user, and set ownership for runtime files.
+RUN test -n "${MC_SERVER_JAVA_URL}" \
+    && sed -i 's/\r$//' /entrypoint.sh \
+    && wget -O /opt/server.jar "${MC_SERVER_JAVA_URL}" \
+    && useradd -m minecraft \
     && chown -R minecraft:minecraft /minecraft /opt/server.jar /entrypoint.sh
 USER minecraft
 
-WORKDIR /minecraft
-EXPOSE 25565
+# Documents the Minecraft port the container listens on.
+EXPOSE ${MC_CONTAINER_PORT}
 
+# Start the server process through the entrypoint script.
 ENTRYPOINT ["/entrypoint.sh"]
 
 

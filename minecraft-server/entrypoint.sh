@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Copy eula.txt if not present in mounted volume
 if [ ! -f /minecraft/eula.txt ]; then

@@ -1,0 +1,25 @@
+# Exclude runtime data and large generated files from build context
+data/
+
+# Local environment and editor artifacts
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Git metadata
+.git/
+.gitignore
