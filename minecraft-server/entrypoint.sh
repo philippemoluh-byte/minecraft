@@ -1,6 +1,12 @@
 #!/bin/sh
+set -e
 
-# Copy eula.txt if not present in mounted volume
+if [ ! -w /minecraft ]; then
+  echo "FEHLER: /minecraft ist nicht beschreibbar für $(whoami) (uid=$(id -u))." >&2
+  echo "Prüfe die Berechtigungen des gemounteten ./data Ordners auf dem Host." >&2
+  exit 1
+fi
+
 if [ ! -f /minecraft/eula.txt ]; then
   echo "eula=true" > /minecraft/eula.txt
 fi

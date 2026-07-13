@@ -90,6 +90,15 @@ Check the server status:
 mcstatus <your_host>:<your_port> status
 ```
 
+Expected Result
+
+```bash
+version: <Your Minecraft Version>
+motd: <The installed motd>
+players: <Number of online Players/ Maximal number of players>
+ping: <Minecraft latency (ping)>
+```
+
 View server logs:
 
 ```bash

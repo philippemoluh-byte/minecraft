@@ -4,6 +4,8 @@ FROM eclipse-temurin:21-jre
 # URL of the Minecraft server JAR to download during image build.
 ARG MC_SERVER_JAVA_URL
 ARG MC_CONTAINER_PORT=25565
+ARG PUID=1001
+ARG PGID=1001
 
 # Default working directory for build and runtime commands.
 WORKDIR /minecraft
@@ -16,8 +18,10 @@ COPY --chmod=755 entrypoint.sh /entrypoint.sh
 RUN test -n "${MC_SERVER_JAVA_URL}" \
     && sed -i 's/\r$//' /entrypoint.sh \
     && wget -O /opt/server.jar "${MC_SERVER_JAVA_URL}" \
-    && useradd -m minecraft \
+    && groupadd -g ${PGID} minecraft \
+    && useradd -m -u ${PUID} -g ${PGID} minecraft\
     && chown -R minecraft:minecraft /minecraft /opt/server.jar /entrypoint.sh
+
 USER minecraft
 
 # Documents the Minecraft port the container listens on.
