@@ -157,6 +157,5 @@ minecraft/
     ├── Dockerfile                    # Minecraft server image definition
     ├── docker-compose.yml            # Service orchestration and port mapping
     ├── entrypoint.sh                 # Container startup script
-    ├── server-status.py              # Python health/status query script
-    └── data/                         # Persistent server state mounted to /minecraft
+    └── server-status.py              # Python health/status query script
 ```

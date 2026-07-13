@@ -20,7 +20,6 @@ RUN test -n "${MC_SERVER_JAVA_URL}" \
     && chown -R minecraft:minecraft /minecraft /opt/server.jar /entrypoint.sh \
     && chmod -R 775 /minecraft
 
-
 USER minecraft
 
 # Documents the Minecraft port the container listens on.
