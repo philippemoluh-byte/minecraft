@@ -33,6 +33,19 @@ git clone git@github.com:philippemoluh-byte/minecraft.git
 cd minecraft
 ```
 
+3. Activate the python virtual environment:
+
+```bash
+  source venv/bin/activate 
+```
+4. Then install mcstatus
+
+```bash
+# mcstatus is a Python library and command-line tool
+# used to query and retrieve the status of Minecraft servers.
+pip install mcstatus
+````
+
 ### Configure Server and Environment Variables
 
 1. Create the configuration file for the Minecraft server:

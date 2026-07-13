@@ -9,8 +9,10 @@ services:
     ports:
       - "${MC_PORT}:${MC_CONTAINER_PORT}"
     volumes:
-      - ./data:/minecraft # Persist world data
-
+      -  minecraft-data:/minecraft # Persist world data
     restart: unless-stopped
     stdin_open: true
     tty: true
+
+volumes:
+  minecraft-data:

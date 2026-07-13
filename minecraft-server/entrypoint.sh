@@ -2,13 +2,11 @@
 set -e
 
 if [ ! -w /minecraft ]; then
-  echo "FEHLER: /minecraft ist nicht beschreibbar für $(whoami) (uid=$(id -u))." >&2
-  echo "Prüfe die Berechtigungen des gemounteten ./data Ordners auf dem Host." >&2
+  echo "ERROR: /minecraft is not writable for $(whoami) (uid=$(id -u))." >&2
+  echo "Check the permissions of the mounted ./data folder on the host." >&2
   exit 1
 fi
 
-if [ ! -f /minecraft/eula.txt ]; then
-  echo "eula=true" > /minecraft/eula.txt
-fi
+echo "eula=true" > /minecraft/eula.txt
 
 exec java -Xms1G -Xmx2G -jar /opt/server.jar nogui

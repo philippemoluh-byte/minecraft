@@ -25,3 +25,5 @@ data/
 logs/
 *.log
 *.tmp
+minecraft-server/server.properties
+
