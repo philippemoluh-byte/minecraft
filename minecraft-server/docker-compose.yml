@@ -1,0 +1,18 @@
+services:
+  mc-server:
+    build:
+      context: .
+      args:
+        MC_SERVER_JAVA_URL: ${MC_SERVER_JAVA_URL}
+        MC_CONTAINER_PORT: ${MC_CONTAINER_PORT}
+    container_name: ${MC_CONTAINER_NAME}
+    ports:
+      - "${MC_PORT}:${MC_CONTAINER_PORT}"
+    volumes:
+      -  minecraft-data:/minecraft # Persist world data
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+volumes:
+  minecraft-data:
